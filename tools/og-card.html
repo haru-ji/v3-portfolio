@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OG card — Rizalyn Garcia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: oklch(96.2% 0.014 88);
+    --paper-2: oklch(93.4% 0.02 88);
+    --ink: oklch(19.5% 0.01 70);
+    --ink-soft: oklch(32% 0.012 70);
+    --muted: oklch(45% 0.018 75);
+    --accent: oklch(58% 0.185 33);
+    --card: oklch(99% 0.007 90);
+    --display: "Anton", "Arial Narrow", Impact, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --body: "Space Grotesk", system-ui, sans-serif;
+    --mono: "Space Mono", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+
+  body {
+    position: relative;
+    padding: 36px 42px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+  }
+
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .frame {
+    position: absolute;
+    inset: 16px;
+    border: 2px solid var(--ink);
+    pointer-events: none;
+  }
+
+  header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+    border: 1.5px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--accent);
+    font-family: var(--display);
+    font-size: 19px;
+    letter-spacing: -0.03em;
+  }
+  .mark span { color: var(--accent); }
+  .brand strong { font-weight: 700; font-size: 12px; letter-spacing: 0.06em; }
+  header .right { color: var(--muted); }
+
+  .main {
+    position: absolute;
+    inset: 92px 42px 72px;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .copy { position: relative; z-index: 3; }
+
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .kicker i {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  h1 {
+    margin-top: 14px;
+    font-family: var(--display);
+    font-size: 104px;
+    font-weight: 400;
+    line-height: 0.84;
+    letter-spacing: -0.012em;
+    text-transform: uppercase;
+  }
+  h1 em {
+    display: inline-block;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.06em;
+    line-height: 0.78;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: var(--accent);
+  }
+
+  .lede {
+    max-width: 30ch;
+    margin-top: 18px;
+    color: var(--ink-soft);
+    font-size: 19px;
+    line-height: 1.5;
+  }
+
+  .meta {
+    display: flex;
+    gap: 26px;
+    margin-top: 24px;
+    padding-top: 10px;
+    border-top: 1.5px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .meta b { color: var(--ink); font-weight: 400; }
+
+  .art {
+    position: relative;
+    height: 100%;
+    min-height: 420px;
+  }
+
+  .disc {
+    position: absolute;
+    top: 50px;
+    right: 8px;
+    width: 310px;
+    height: 310px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .halftone {
+    position: absolute;
+    top: 40px;
+    left: 18px;
+    width: 250px;
+    padding: 10px 10px 8px;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    box-shadow: 11px 13px 0 color-mix(in oklch, var(--ink) 14%, transparent);
+    transform: rotate(-4deg);
+  }
+  .halftone img {
+    display: block;
+    width: 100%;
+    height: 262px;
+    object-fit: contain;
+    object-position: 50% 100%;
+  }
+  .halftone .caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px solid color-mix(in oklch, var(--ink) 16%, transparent);
+    font-family: var(--mono);
+    font-size: 7px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .tape {
+    position: absolute;
+    top: 27px;
+    left: 112px;
+    width: 78px;
+    height: 22px;
+    transform: rotate(-4deg);
+    background: color-mix(in oklch, var(--paper-2) 76%, transparent);
+    border-left: 1px solid color-mix(in oklch, var(--ink) 8%, transparent);
+    border-right: 1px solid color-mix(in oklch, var(--ink) 8%, transparent);
+  }
+
+  .eye {
+    position: absolute;
+    top: 0;
+    right: -4px;
+    width: 112px;
+    transform: rotate(8deg);
+    filter: drop-shadow(4px 5px 0 color-mix(in oklch, var(--ink) 12%, transparent));
+  }
+
+  .laptop {
+    position: absolute;
+    bottom: 0;
+    left: -4px;
+    width: 192px;
+    transform: rotate(-8deg);
+    filter: drop-shadow(5px 6px 0 color-mix(in oklch, var(--ink) 12%, transparent));
+  }
+
+  footer {
+    position: absolute;
+    left: 42px;
+    right: 42px;
+    bottom: 26px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 9px;
+    border-top: 1.5px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  footer b { color: var(--ink); font-weight: 400; }
+  footer .mail { border-bottom: 1px solid var(--ink); color: var(--ink); }
+</style>
+</head>
+<body>
+  <span class="frame" aria-hidden="true"></span>
+
+  <header>
+    <span class="brand">
+      <span class="mark" aria-hidden="true">R<span>.</span>G</span>
+      <strong>Rizalyn Garcia</strong>
+    </span>
+    <span class="right">Portfolio — Vol. 03 / 2026</span>
+  </header>
+
+  <div class="main">
+    <div class="copy">
+      <p class="kicker"><i aria-hidden="true"></i>IT student · developer · designer</p>
+      <h1>I make<br>digital<br><em>matter.</em></h1>
+      <p class="lede">Thoughtful web interfaces and useful software, built with a printmaker's eye.</p>
+      <p class="meta"><span><b>Parañaque, PH</b></span><span>Open for internships</span></p>
+    </div>
+
+    <div class="art" aria-hidden="true">
+      <span class="disc"></span>
+      <figure class="halftone">
+        <img src="../assets/portrait-halftone.webp" alt="">
+        <figcaption class="caption"><span>R. Garcia</span><span>Fig. 01 — the human</span></figcaption>
+      </figure>
+      <span class="tape"></span>
+      <img class="eye" src="../assets/eye.webp" alt="">
+      <img class="laptop" src="../assets/laptop.webp" alt="">
+    </div>
+  </div>
+
+  <footer>
+    <span><b>rizalyngarcia93@gmail.com</b></span>
+    <span>linkedin.com/in/garcia-rizalyn-d-811b60418</span>
+  </footer>
+</body>
+</html>
